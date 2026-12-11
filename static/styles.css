@@ -1,0 +1,74 @@
+body {
+    background-color:#0d0d0d;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+h3 {
+    color:#f5f5f5
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.top-right-group{
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+h1{
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 44px;
+    line-height: 1.1;
+    color: #f5f5f5;
+}
+
+p{
+    color: #f5f5f5;
+    font-size: 16px;
+    max-width: 460px;
+}
+
+label{
+    color: #f5f5f5;
+}
+
+textarea{
+    background-color: gray;
+}
+
+select{
+    background-color: #9b5de5;
+    color: #f5f5f5;
+}
+
+.submit{
+    background-color: #9b5de5;
+    color:#f5f5f5
+}
+
+fieldset{
+    background-color:gray;
+}
+
+.row{
+    display: flex;
+    gap: 1rem;
+}
+
+legend{
+    color: #f5f5f5
+}
+
+footer{
+    display: flex;
+    margin-top: auto;
+    color:#f5f5f5;
+    gap: 32rem;
+}
