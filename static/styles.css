@@ -5,20 +5,26 @@ body {
     min-height: 100vh;
 }
 
-h3 {
-    color:#f5f5f5
-}
-
 header {
     display: flex;
     justify-content: space-between;
     align-items: center;
 }
 
+h3 {
+    color:#f5f5f5
+}
+
 .top-right-group{
     display: flex;
     align-items: center;
     gap: 20px;
+}
+
+.content {
+    background-color: #1a1a1a;
+    border-radius: 8px;
+    border: none;
 }
 
 h1{
@@ -33,28 +39,11 @@ p{
     color: #f5f5f5;
     font-size: 16px;
     max-width: 460px;
+    gap: 14px;
 }
 
 label{
     color: #f5f5f5;
-}
-
-textarea{
-    background-color: gray;
-}
-
-select{
-    background-color: #9b5de5;
-    color: #f5f5f5;
-}
-
-.submit{
-    background-color: #9b5de5;
-    color:#f5f5f5
-}
-
-fieldset{
-    background-color:gray;
 }
 
 .row{
@@ -62,13 +51,75 @@ fieldset{
     gap: 1rem;
 }
 
+textarea{
+    background-color: #2b2b2b;
+    padding: 13px 28px;
+    font-size: 15px;
+    font-weight: 700;
+    border-radius: 8px;
+    border: none;
+}
+
+
+.output{
+    background-color: #2b2b2b;
+    border-radius: 8px;
+    border: none;
+}
+
 legend{
     color: #f5f5f5
 }
 
-footer{
+select{
+    background-color: #9b5de5;
+    color: #f5f5f5;
+    padding: 13px 30px;
+    font-size: 15px;
+    font-weight: 700;
+    border-radius: 8px;
+    border: none;
+    gap: 14px;
+}
+
+.generate {
+    background-color: #9b5de5;
+    color:#f5f5f5;
+    padding: 13px 28px;
+    font-size: 15px;
+    font-weight: 700;
+    border-radius: 8px;
+    border: none;
+}
+
+.footer{
+    background-color: #1a1a1a;
+    border-radius: 8px;
+    border: none;
+}
+
+footer {
     display: flex;
     margin-top: auto;
     color:#f5f5f5;
-    gap: 32rem;
+    gap: 23rem;
+}
+
+.send {
+    color: #f5f5f5;
+    background-color: #9b5de5;
+    padding: 13px 28px;
+    font-size: 15px;
+    font-weight: 700;
+    border-radius: 8px;
+    border: none;
+}
+
+.email{
+    background-color: #2b2b2b;
+    padding: 13px 28px;
+    font-size: 15px;
+    font-weight: 700;
+    border-radius: 8px;
+    border: none;
 }

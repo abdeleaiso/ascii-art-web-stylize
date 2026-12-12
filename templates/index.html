@@ -9,41 +9,68 @@
         <header>
             <h3>>_ ASCII-ART</h3>
             <div class="top-right-group">
-             <a href="">style</a>
-             <a href="https://learn.zone01oujda.ma/intra/oujda/module/ascii-art-web?event=41">About</a>
+             <a href="https://github.com/abdeleaiso">Me</a>
+             <a href="https://learn.zone01oujda.ma/intra/oujda/module/ascii-art-web?event=41">Subject</a>
             </div>
         </header>
         <section>
-            <h1>Turn text into ASCII art</h1>
-            <p>Pick a banner style, type your text, get a clean monospace</p>
-            <p>render you can copy anywhere.</p>
+            <fieldset class="content">
+                <h1>Turn text into ASCII art</h1>
+                <p>Pick a banner style, type your text, get a clean monospace</p>
+                <p>render you can copy anywhere.</p>
+            </fieldset><br><br>
         </section>
         <form action="/ascii-art" method="post">
-            <label for="data">Your Text</label><br>
             <div class="row">
-                <textarea rows="4" cols="30" name="data"></textarea>
-                <fieldset>
+                <div>
+                    <label for="data">Your Text</label><br><br>
+                    <textarea rows="4" cols="30" name="data" placeholder="Type something..."></textarea><br><br>
+                    <label for="font">Banner Style</label><br><br>
+                    <select id="font" name="font">
+                        <option value="standard.txt">standard</option>
+                        <option value="shadow.txt" >shadow</option>
+                        <option value="thinkertoy.txt" >thinkertoy</option>
+                    </select><br><br>
+                    <button type="submit" class="generate">Generate</button>
+                </div>
+                <fieldset class="output">
                     <legend>Output</legend>
                     {{if .Ascii}} 
                     <pre>{{.Ascii}}</pre>
                     {{end}}
                 </fieldset>
-            </div>
-        
-            <label for="font">Banner Style</Style></label><br>
-            <select id="font" name="font">
-                <option value="standard.txt">standard</option>
-                <option value="shadow.txt" >shadow</option>
-                <option value="thinkertoy.txt" >thinkertoy</option>
-            </select><br>
-            <button type="submit" class="submit">Generate</button>
+            </div><br><br>
         </form>
-        <footer>
-            <p>Info</p>
-            <p>More cool stuff</p>
-            <p>Resources</p>
-            <p>FeedBack</p>
-        </footer>
+
+        <fieldset class="footer">
+            <footer>
+                <div>
+                    <h4 style="white-space: nowrap;">Contact Information</h4>
+                    <p>abdeleaiso@gmail.com</p>
+                    <p style="white-space: nowrap;">+212 0876678961</p>
+                </div>
+                <div>
+                    <h4>Documentation</h4>
+                    <p><a href="https://github.com/abdeleaiso/ascii-art-web-stylize">github:repo</a></p>
+                    <p><a href="https://github.com/abdeleaiso/ascii-art-web-stylize/blob/main/README.md">README</a></p>
+                    <p><a href="https://github.com/abdeleaiso/ascii-art-web-stylize/blob/main/LICENSE">LICENCE</a></p>
+                </div>
+                <div>
+                    <h4>Resources</h4>
+                    <p><a href="https://pkg.go.dev/std">pkg.go.dev</a></p>
+                    <p><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods">mozilla.org</a></p>
+                    <p><a href="https://www.geeksforgeeks.org/html/what-is-http/">geeksforgeeks</a></p>
+                    <p><a href="https://www.w3schools.com/html/">w3schools</a></p>
+                    <p><a href="https://web.dev/learn/css/">web,dev</a></p>
+                </div>
+                <div>
+                    <h4>FeedBack</h4>
+                    <textarea class="comment" placeholder="your comment"></textarea><br><br>
+                    <input type="email" placeholder="your@example.com" class="email"><br><br>
+                    <button type="submit" class="send">send</button>
+                <div>
+            </footer>
+        </fieldset>
     </body>
     
 </html>
