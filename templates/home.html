@@ -20,28 +20,27 @@
                 <p>render you can copy anywhere.</p>
             </fieldset><br><br>
         </section>
-        <form action="/ascii-art" method="post">
-            <div class="row">
-                <div>
-                    <label for="data">Your Text</label><br><br>
-                    <textarea rows="4" cols="30" name="data" placeholder="Type something..."></textarea><br><br>
-                    <label for="font">Banner Style</label><br><br>
-                    <select id="font" name="font">
-                        <option value="standard.txt">standard</option>
-                        <option value="shadow.txt" >shadow</option>
-                        <option value="thinkertoy.txt" >thinkertoy</option>
-                    </select><br><br>
-                    <button type="submit" class="generate">Generate</button>
-                </div>
-                <fieldset class="output">
-                    <legend>Output</legend>
-                    {{if .Ascii}} 
-                    <pre>{{.Ascii}}</pre>
-                    {{end}}
-                </fieldset>
-            </div><br><br>
-        </form>
-
+        <main>
+            <form action="/ascii-art" method="POST">
+                <div class="row">
+                    <div>
+                        <label for="data">Your Text</label><br><br>
+                        <textarea rows="4" cols="30" name="data" placeholder="Type something..."></textarea><br><br>
+                        <label for="font">Banner Style</label><br><br>
+                        <select id="font" name="font">
+                            <option value="standard.txt">standard</option>
+                            <option value="shadow.txt" >shadow</option>
+                            <option value="thinkertoy.txt" >thinkertoy</option>
+                        </select><br><br>
+                        <button type="submit" class="generate">Generate</button>
+                    </div>
+                    <fieldset class="output">
+                        <legend>Output</legend>
+                        <pre>{{.}}</pre>
+                    </fieldset>
+                </div><br><br>
+            </form>
+        </main>
         <fieldset class="footer">
             <footer>
                 <div>
