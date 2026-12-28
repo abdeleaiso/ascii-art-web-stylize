@@ -3,6 +3,7 @@ body {
     display: flex;
     flex-direction: column;
     min-height: 100vh;
+    padding: 35px;
 }
 
 header {
@@ -25,6 +26,7 @@ h3 {
     background-color: #1a1a1a;
     border-radius: 8px;
     border: none;
+    padding: 2rem;
 }
 
 h1{
@@ -39,11 +41,6 @@ p{
     color: #f5f5f5;
     font-size: 16px;
     max-width: 460px;
-    gap: 14px;
-}
-
-label{
-    color: #f5f5f5;
 }
 
 .row{
@@ -51,8 +48,12 @@ label{
     gap: 1rem;
 }
 
+label{
+    color: #f5f5f5;
+}
+
 textarea{
-    background-color: #2b2b2b;
+    background-color: #c2c2c2;
     padding: 13px 28px;
     font-size: 15px;
     font-weight: 700;
@@ -60,18 +61,11 @@ textarea{
     border: none;
 }
 
-
-.output{
-    background-color: #2b2b2b;
-    border-radius: 8px;
-    border: none;
+.error {
+    color: #ff4d4d; 
 }
 
-legend{
-    color: #f5f5f5
-}
-
-select{
+select {
     background-color: #9b5de5;
     color: #f5f5f5;
     padding: 13px 30px;
@@ -79,7 +73,6 @@ select{
     font-weight: 700;
     border-radius: 8px;
     border: none;
-    gap: 14px;
 }
 
 .generate {
@@ -92,34 +85,27 @@ select{
     border: none;
 }
 
-.footer{
+.fieldsetOutput {
+    background-color: #c2c2c2;
+    min-height: 200px;
+    min-width: 400px;
+    resize: vertical;
+    overflow: auto;
+    border-radius: 8px;
+    border: none;
+}
+
+.fieldsetFooter {
     background-color: #1a1a1a;
+    margin-top: auto;
     border-radius: 8px;
     border: none;
 }
 
 footer {
-    display: flex;
-    margin-top: auto;
+    padding: 1rem;
+    display: grid;
     color:#f5f5f5;
-    gap: 23rem;
-}
-
-.send {
-    color: #f5f5f5;
-    background-color: #9b5de5;
-    padding: 13px 28px;
-    font-size: 15px;
-    font-weight: 700;
-    border-radius: 8px;
-    border: none;
-}
-
-.email{
-    background-color: #2b2b2b;
-    padding: 13px 28px;
-    font-size: 15px;
-    font-weight: 700;
-    border-radius: 8px;
-    border: none;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 15rem
 }

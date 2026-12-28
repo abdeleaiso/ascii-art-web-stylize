@@ -3,7 +3,7 @@
     <head>
         <meta charset="UTF-8">
         <title>ASCII-ART-WEB</title>
-        <link rel="stylesheet" href="/static/styles.css">
+        <link rel="stylesheet" href="/static/styles.css?v=10">
     </head>
     <body>
         <header>
@@ -21,27 +21,32 @@
             </fieldset><br><br>
         </section>
         <main>
-            <form action="/ascii-art" method="POST">
-                <div class="row">
-                    <div>
-                        <label for="data">Your Text</label><br><br>
-                        <textarea rows="4" cols="30" name="data" placeholder="Type something..."></textarea><br><br>
-                        <label for="font">Banner Style</label><br><br>
-                        <select id="font" name="font">
-                            <option value="standard.txt">standard</option>
-                            <option value="shadow.txt" >shadow</option>
-                            <option value="thinkertoy.txt" >thinkertoy</option>
-                        </select><br><br>
-                        <button type="submit" class="generate">Generate</button>
-                    </div>
-                    <fieldset class="output">
-                        <legend>Output</legend>
-                        <pre>{{.}}</pre>
+            <form action="/ascii-art" method="POST" class="row">
+                <div>
+                    <label>Your Text</label><br><br>
+                    <textarea rows="4" cols="30" name="data" placeholder="Type something..."></textarea><br><br>
+                    {{if .Error}}
+                        <p class="error">{{.Error}}</p>
+                    {{end}}
+                    <label>Banner Style</label><br><br>
+                    <select name="font">
+                        <option value="standard.txt">standard</option>
+                        <option value="shadow.txt" >shadow</option>
+                        <option value="thinkertoy.txt" >thinkertoy</option>
+                    </select><br><br>
+                    <button type="submit" class="generate">Generate</button>
+                </div>
+                <div>
+                    <label>Output</label><br><br>
+                    <fieldset class="fieldsetOutput">  
+                        {{if .Output}}
+                            <pre>{{.Output}}</pre>
+                        {{end}}
                     </fieldset>
-                </div><br><br>
-            </form>
+                </div>
+            </form><br><br>
         </main>
-        <fieldset class="footer">
+        <fieldset class="fieldsetFooter">
             <footer>
                 <div>
                     <h4 style="white-space: nowrap;">Contact Information</h4>
@@ -63,11 +68,9 @@
                     <p><a href="https://web.dev/learn/css/">web,dev</a></p>
                 </div>
                 <div>
-                    <h4>FeedBack</h4>
-                    <textarea class="comment" placeholder="your comment"></textarea><br><br>
-                    <input type="email" placeholder="your@example.com" class="email"><br><br>
-                    <button type="submit" class="send">send</button>
-                <div>
+                    <h4>>_ ASCII-ART</h4>
+                    <p>Turn text into art, instantly.</p>
+                </div>
             </footer>
         </fieldset>
     </body>

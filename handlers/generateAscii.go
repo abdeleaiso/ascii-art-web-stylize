@@ -8,6 +8,11 @@ import (
 	"ascii-art-web/errs"
 )
 
+type PageData struct {
+    Output string
+    Error  string
+}
+
 const maxDataSize int64 = 102400
 
 func isValidBanner(banner string) bool {
@@ -49,36 +54,42 @@ func (h *templateHandler) GenerateAscii(w http.ResponseWriter, r *http.Request) 
 
 	tmpl := h.templates.Lookup("home.html")
 	if tmpl == nil {
-		http.Error(w, "template not found", http.StatusNotFound)
+		w.WriteHeader(http.StatusNotFound)
+		tmpl.Execute(w, PageData{Error: "template not found"})
 		return
 	}
 
 	err := maxInputSize(w, r, maxDataSize)
 	if err != nil {
-		http.Error(w, "Bad request: "+err.Error(), http.StatusBadRequest)
+		w.WriteHeader(http.StatusBadRequest)
+		tmpl.Execute(w, PageData{Error: "Bad request: "+err.Error()})
 		return
 	}
 
 	message, banner, err := ParseFormInput(w, r)
 	if err != nil {
-		http.Error(w, "Bad request: "+err.Error(), http.StatusBadRequest)
+		w.WriteHeader(http.StatusBadRequest)
+		tmpl.Execute(w, PageData{Error: "Bad request: "+err.Error()})
 		return
 	}
 
 	asciiart, err := asciiart.PrintGraphicRepresentation(message[0], "banners/"+banner[0])
 	if err != nil {
 		if errors.Is(err, errs.ErrInvalidInput) {
-			http.Error(w, "Bad request: "+err.Error(), http.StatusBadRequest)
+			w.WriteHeader(http.StatusBadRequest)
+			tmpl.Execute(w, PageData{Error: "Bad request: "+err.Error()})
 			return
 		} else {
-			http.Error(w, "Internal Server Error", http.StatusInternalServerError)
+			w.WriteHeader(http.StatusInternalServerError)
+			tmpl.Execute(w, PageData{Error: "Internal Server Error"})
 			return
 		}
 	}
 
-	err = tmpl.Execute(w, asciiart)
+	err = tmpl.Execute(w, PageData{Output: asciiart})
 	if err != nil {
-		http.Error(w, "Internal Server Error", http.StatusInternalServerError)
+		w.WriteHeader(http.StatusInternalServerError)
+		tmpl.Execute(w, PageData{Error: "Internal Server Error"})
 		return
 	}
 }
