@@ -3,15 +3,16 @@
     <head>
         <meta charset="UTF-8">
         <title>ASCII-ART-WEB</title>
-        <link rel="stylesheet" href="/static/styles.css?v=10">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="/static/styles.css?v=1212">
     </head>
     <body>
         <header>
             <h3 ><a href="/">>_ ASCII-ART</a></h3>
-            <div class="top-right-group">
+            <nav class="top-right-group">
              <a href="https://github.com/abdeleaiso">Me</a>
              <a href="https://learn.zone01oujda.ma/intra/oujda/module/ascii-art-web?event=41">Subject</a>
-            </div>
+            </nav>
         </header>
         <section>
             <fieldset class="content">
@@ -24,7 +25,7 @@
             <form action="/ascii-art" method="POST" class="row">
                 <div>
                     <label>Your Text</label><br><br>
-                    <textarea rows="4" cols="30" name="data" placeholder="Type something..."></textarea><br><br>
+                    <textarea rows="4" cols="30" name="data" placeholder="Type something..." required></textarea><br><br>
                     {{if .Error}}
                         <p class="error">{{.Error}}</p>
                     {{end}}
@@ -49,9 +50,9 @@
         <fieldset class="fieldsetFooter">
             <footer>
                 <div>
-                    <h4 style="white-space: nowrap;">Contact Information</h4>
+                    <h4>Contact Information</h4>
                     <p>abdeleaiso@gmail.com</p>
-                    <p style="white-space: nowrap;">+212 0876678961</p>
+                    <p>+212 0876678961</p>
                 </div>
                 <div>
                     <h4>Documentation</h4>
