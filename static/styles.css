@@ -49,6 +49,10 @@ p{
     flex-wrap: wrap;
 }
 
+.row > div {
+    flex: 1;
+}
+
 label{
     color: #f5f5f5;
 }
@@ -56,9 +60,11 @@ label{
 textarea{
     background-color: #c2c2c2;
     padding: 13px 28px;
+    width: 100%;
     font-size: 15px;
     font-weight: 700;
     border-radius: 8px;
+    box-sizing: border-box;
     border: none;
 }
 
@@ -106,9 +112,12 @@ select:focus {
 .fieldsetOutput {
     background-color: #c2c2c2;
     min-height: 200px;
-    min-width: 400px;
+    width: 100%;
+    max-width: 400px;
+    min-width: 0;
     resize: vertical;
     overflow: auto;
+    box-sizing: border-box;
     border-radius: 8px;
     border: none;
 }
@@ -135,4 +144,3 @@ footer h4 {
 footer p {
     white-space: nowrap;
 }
-
